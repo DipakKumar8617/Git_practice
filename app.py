@@ -1,5 +1,7 @@
 from flask import Flask, request, render_template
 import datetime
+import json
+from pathlib import Path
 
 app = Flask(__name__)
 
@@ -27,13 +29,8 @@ def submit():
 
 @app.route('/api')
 def name():
-    name=request.values.get('name')
-    age=request.values.get('age')
-    result= { 
-        "name": name,
-        "age": age,
-    }
-    return result
+    with (Path(app.root_path) / 'api_data.json').open(encoding='utf-8') as json_file:
+        return json.load(json_file)
     
 
 if __name__ == '__main__':

@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "message": "Welcome to Flask API",
+  "data": {
+    "name": "Dipak",
+    "age": 24
+  }
+}
